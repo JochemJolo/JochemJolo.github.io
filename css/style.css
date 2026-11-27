@@ -1,17 +1,200 @@
-/* Error: expected selector.
- *   ,
- * 1 | w$height: 70px
- *   |  ^
- *   '
- *   style.sass 1:2  root stylesheet */
-
-body::before {
-  font-family: "Source Code Pro", "SF Mono", Monaco, Inconsolata, "Fira Mono",
-      "Droid Sans Mono", monospace, monospace;
-  white-space: pre;
-  display: block;
-  padding: 1em;
-  margin-bottom: 1em;
-  border-bottom: 2px solid black;
-  content: "Error: expected selector.\a   \2577 \a 1 \2502  w$height: 70px\d\a   \2502   ^\a   \2575 \a   style.sass 1:2  root stylesheet";
+:root {
+  --background: #606060;
+  --navBackground: #606060;
+  --bottomBackground: #606060;
 }
+
+body {
+  background-color: var(--background);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body .topNavBar {
+  max-height: 70px;
+  min-height: 70px;
+  width: 100%;
+  background-color: var(--navBackground);
+  display: flex;
+  align-items: center;
+}
+body .topNavBar .logo {
+  max-height: 50px;
+  max-width: 70px;
+  color: white;
+}
+body .topNavBar .navigation {
+  flex: 1;
+}
+body .topNavBar .navigation .navigationContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+}
+body .topNavBar .navigation .navigationContainer li {
+  height: 30px;
+  width: 70px;
+  background-color: #0084ff;
+  margin: 5px;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+}
+body .topNavBar .navigation .navigationContainer li a {
+  list-style: none;
+  text-decoration: none;
+  color: black;
+}
+body .topNavBar .navigation .navigationContainer li .active {
+  color: #00e5ff;
+}
+body .middleContainer {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  max-width: 80%;
+  min-width: 80%;
+  background-color: white;
+  top: 90px;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+body .middleContainer .Forum {
+  margin-top: 10px;
+}
+body .middleContainer .Forum .Forum {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+body .middleContainer .Forum .Forum textarea {
+  resize: none;
+  text-align: center;
+  width: 450px;
+  border-color: gray;
+}
+body .middleContainer .Forum .Forum #vraag {
+  height: 200px;
+}
+body .middleContainer .Forum .Forum button {
+  background-color: #838383;
+  border-radius: 20px;
+  max-width: 100px;
+  min-width: 100px;
+  align-self: center;
+}
+body .middleContainer .Text-Middle {
+  text-align: center;
+  padding-top: 30px;
+}
+body .middleContainer .Box-List {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body .middleContainer .Box-List .Box {
+  margin: 10px;
+  background-color: lightgray;
+  padding: 10px;
+  align-items: center;
+  display: flex;
+  flex-flow: column;
+  min-height: 100px;
+  max-height: 200px;
+  min-width: 100px;
+}
+body .middleContainer .Box-List .Box .Image-Box {
+  max-height: 125px;
+  max-width: 120px;
+}
+body .middleContainer .Box-List .Box .Text-Middle {
+  text-align: center;
+  padding-top: 30px;
+}
+body .Hidden {
+  display: none !important;
+}
+body .bottomBar {
+  background-color: var(--bottomBackground);
+  max-height: 70px;
+  min-height: 70px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+body .bottomBar .bottomText {
+  padding-top: 20px;
+  font-size: 20px;
+}
+body #itemDialog {
+  border: none;
+  border-radius: 12px;
+  max-width: 250px;
+  padding: 24px;
+  text-align: center;
+}
+body #itemDialog #dialogImg {
+  max-height: 100px;
+  max-width: 150px;
+  object-fit: contain;
+}
+body #itemDialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 768px) {
+  body .topNavBar {
+    justify-content: space-between;
+  }
+  body .navigation {
+    min-width: 0;
+  }
+  body .navigation .navigationContainer {
+    justify-content: flex-end;
+    gap: 5px;
+    padding: 0;
+    margin: 0;
+  }
+  body .navigation .navigationContainer li {
+    width: auto;
+    min-width: 0;
+    padding: 5px;
+    margin: 2px;
+    flex: 1;
+  }
+  body .navigation .navigationContainer li a {
+    font-size: 12px;
+  }
+  body .middleContainer {
+    max-height: 75%;
+    min-height: 40%;
+  }
+  body .middleContainer .Box-List {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  body .middleContainer .Box-List .Box {
+    min-height: 250px;
+  }
+  body .middleContainer .Forum .Forum textarea {
+    width: 300px;
+  }
+  body .bottomBar .bottomText {
+    font-size: 15px;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */
