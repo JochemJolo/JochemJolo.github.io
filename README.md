@@ -60,11 +60,16 @@ PageSpeed Insights):
 
 | | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- |
-| Mobiel | 100 | 100 | 93 | 100 |
-| Desktop | 99 | 100 | 93 | 100 |
+| Mobiel | 100 | 100 | 96 | 100 |
+| Desktop | 99 | 100 | 100 | 100 |
 
 Mobiel: FCP 0,9 s, LCP 0,9 s, TBT 50 ms, CLS 0, Speed Index 1,0 s.
-Desktop: FCP 0,8 s, LCP 0,8 s, TBT 0 ms, CLS 0.
+Desktop: FCP 0,8 s, LCP 0,8 s, TBT 30 ms, CLS 0.
+
+De enige aftrek (mobiel) is `image-size-responsive`: het logo is 70 x 47 pixels
+en wordt op 70 CSS-pixels getoond, dus op schermen met een hoge pixeldichtheid
+is het niet scherp. Met een logo van minimaal 105 x 71 (bijvoorbeeld 140 x 94
+of een SVG) komt ook mobiel Best Practices op 100.
 
 - PageSpeed Insights: velddata (CrUX) nog invullen met een eigen screenshot.
 - Google Search Console: sitemap ingediend, indexering na deploy controleren.
