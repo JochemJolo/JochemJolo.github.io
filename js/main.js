@@ -10,7 +10,10 @@ const root = document.documentElement;
 const productPlace = document.getElementById("itemcontainer")
 const dialog = document.getElementById("itemDialog");
 const dialogImg = document.getElementById("dialogImg");
+const dialogTitle = document.getElementById("dialogTitle");
+const dialogPrice = document.getElementById("dialogPrice");
 const dialogName = document.getElementById("dialogName");
+const dialogLink = document.getElementById("dialogLink");
 
 document.title = Config.siteName;
 
@@ -25,27 +28,40 @@ document.querySelector(".logo").src = "images/"+Config.siteLogo
 
 root.style.setProperty("--background", Config.backgroundColor);
 root.style.setProperty("--navBackground", Config.navBackgroundColor);
+root.style.setProperty("--midBackground", Config.midBackgroundColor);
+root.style.setProperty("--middleText", Config.textColor);
 root.style.setProperty("--bottomBackground", Config.bottomBackgroundColor);
+root.style.setProperty("--bottomText", Config.textColor);
+
+function showItem(id) {
+  const item = array.find(i => i.id === id);
+  if (!item) return;
+
+  dialogImg.src = item.img;
+  dialogImg.alt = item.name;
+  dialogTitle.textContent = item.name;
+  dialogPrice.textContent = item.price;
+  dialogName.textContent = item.description;
+  dialogLink.href = item.link;
+  dialog.showModal();
+}
 
 function setupList(container, items) {
   container.innerHTML = items.map(item => `
-    <li class="Box" data-id="${item.id}">
-      <img id="${item.id}" class="Image-Box" src="${item.img}" alt="${item.imgName}">
-      <div class="Text-Middle">
-        <span>${item.name}</span>
-      </div>
+    <li class="Box-Item">
+      <button type="button" class="Box" data-id="${item.id}" aria-label="Meer informatie over ${item.name}">
+        <img class="Image-Box" src="${item.img}" alt="${item.name}">
+        <div class="Text-Middle">
+          <span>${item.name}</span>
+        </div>
+      </button>
     </li>
   `).join("")
 
   container.addEventListener("click", (event) => {
-    const li = event.target.closest(".Box");
-    if (!li) return;
-
-    const item = items.find(i => i.id === li.dataset.id);
-    dialogImg.src = item.img;
-    dialogImg.alt = item.name;
-    dialogName.textContent = item.description;
-    dialog.showModal();    // Shows a Dialog about that Charactor to know more about what that Character does inside the game
+    const box = event.target.closest(".Box");
+    if (!box) return;
+    showItem(box.dataset.id);
   });
 }
 
@@ -54,7 +70,10 @@ setupList(productPlace, array)
 document.getElementById("dialogClose").addEventListener("click", () => dialog.close());  // This closes the Dialog when you click on the Close Button
 
 dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();  // This closes the Dialog when you click anywhere else on the darkend background
+  const rect = dialog.getBoundingClientRect();
+  const clickedOutside = event.clientX < rect.left || event.clientX > rect.right ||
+                         event.clientY < rect.top || event.clientY > rect.bottom;
+  if (clickedOutside) dialog.close();  // This closes the Dialog when you click on the darkend background
 });
 
 function VisibilityChange(page) {
@@ -65,4 +84,16 @@ function VisibilityChange(page) {
     document.querySelector("." + page).classList.remove("Hidden");
 };
 
-document.getElementById("forumThing").action = Config.forumRoute;
+const forum = document.getElementById("forumThing");
+
+forum.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!forum.checkValidity()) {
+    forum.reportValidity();
+    return;
+  }
+
+  document.getElementById("formStatus").textContent = "Bedankt voor uw bericht. We nemen zo snel mogelijk contact met u op.";
+  forum.reset();
+});

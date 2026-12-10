@@ -1,57 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
-    <meta name="description" content="This is a Robotics shop where you can purchase all of your missing Robotics items">
-    <meta name="robot" content="index, follow">
+    <title>Robotica | Robots en robotica-kits kopen</title>
+    <meta name="description" content="Robotica is een webshop voor robots en robotica-kits, zoals de Edison Robot, Leo Rover, zonne-energie kits en leersoldeersets.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jochemjolo.github.io/Frontend-Examen/">
     <meta name="google-site-verification" content="BapB3wlmIc5D7Tt1QoahmiWDCMxQPWpmn4V3-oEMi4I" />
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="topNavBar">
-        <img class="logo" width="70" height="50" src="images/robodog3.png" alt="RoboDog">
-        <div class="navigation">
+    <header class="topNavBar">
+        <img class="logo" width="70" height="47" src="images/robodog3.png" alt="RoboDog">
+        <nav class="navigation" aria-label="Hoofdnavigatie">
             <ul class="navigationContainer">
                 <li><a href="#" onclick="VisibilityChange('Home'); return false;">Home</a></li>
                 <li><a href="#" onclick="VisibilityChange('Products'); return false;">Products</a></li>
                 <li><a href="#" onclick="VisibilityChange('ContactPage'); return false;">Contact</a></li>
             </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="middleContainer Home">
+            <div class="Text-Middle">
+                <h1 class="introduction">Goedendag, wij zijn van @Robotica.</h1>
+                <h2>Hier vindt u robots en robotica-kits om te kopen.</h2>
+                <h2>Zoals een mooie auto of een ventilator die op zonne-energie loopt.</h2>
+            </div>
         </div>
-    </div>
 
-    <div class="middleContainer Home">
-        <div class="Text-Middle">
-            <h3 class="introduction" id="company-name">Goeden dag, wij zijn van @Robotica.</h3><br>
-            <h3>Hier kunt u allemaal dingen kopen die gaan over Robotica.</h3><br>
-            <h3>Zoals een mooie auto, of zo'n geweldige ventilator die op zonne energie loopt</h3><br>
+        <div class="middleContainer Products Hidden">
+            <ul class="Box-List" id="itemcontainer"></ul>
         </div>
-    </div>
 
-    <div class="middleContainer Products Hidden">
-        <ul class="Box-List" id="itemcontainer"></ul>
-    </div>
+        <div class="middleContainer ContactPage Hidden">
+            <div class="Forum">
+                <form class="Forum" id="forumThing">
+                    <label class="sr-only" for="naam">Naam</label>
+                    <input type="text" id="naam" name="naam" placeholder="Naam" autocomplete="name" required>
 
-    <div class="middleContainer ContactPage Hidden">
-        <div class="Forum">
-            <form class="Forum" id="forumThing" action="">
-                <textarea name="" id="" placeholder="Naam"></textarea>
-                <textarea name="" id="" placeholder="E-mail adress"></textarea>
-                <textarea name="" id="vraag" placeholder="Uw vraag"></textarea>
-                <button>Submit</button>
-            </form>
+                    <label class="sr-only" for="email">E-mailadres</label>
+                    <input type="email" id="email" name="email" placeholder="E-mailadres" autocomplete="email" required>
+
+                    <label class="sr-only" for="vraag">Uw vraag</label>
+                    <textarea id="vraag" name="vraag" placeholder="Uw vraag" required></textarea>
+
+                    <button type="submit">Submit</button>
+                    <p id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
         </div>
-    </div>
+    </main>
 
-    <div class="bottomBar">
-        <div class="bottomText" id="company-name">@Robotica is only allowed to be used by this company</div>
-    </div>
+    <footer class="bottomBar">
+        <div class="bottomText" id="company-name">© 2026 @Robotica. Alle rechten voorbehouden.</div>
+    </footer>
 
-    <dialog id="itemDialog">
+    <dialog id="itemDialog" aria-labelledby="dialogTitle">
         <img id="dialogImg" src="" alt="">
-        <h3 id="dialogName"></h3>
-        <button id="dialogClose">Close</button>
+        <h3 id="dialogTitle"></h3>
+        <p id="dialogPrice"></p>
+        <p id="dialogName"></p>
+        <a id="dialogLink" href="#" target="_blank" rel="noopener noreferrer">Bekijk product</a>
+        <button id="dialogClose" type="button">Close</button>
     </dialog>
 
     <script src="js/config.js"></script>
