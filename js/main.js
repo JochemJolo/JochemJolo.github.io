@@ -15,8 +15,6 @@ const dialogPrice = document.getElementById("dialogPrice");
 const dialogName = document.getElementById("dialogName");
 const dialogLink = document.getElementById("dialogLink");
 
-document.title = Config.siteName;
-
 document.querySelectorAll("#company-name").forEach(element => {
     element.textContent = element.textContent.replace(
         "@Robotica",

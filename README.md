@@ -1,7 +1,7 @@
-# Frontend-Examen
+# Robotica (Frontend-examen)
 
 Mijn examen van Frontend. De site staat live op:
-https://jochemjolo.github.io/Frontend-Examen/
+https://jochemjolo.github.io/
 
 ## Lokaal draaien
 
@@ -15,8 +15,20 @@ De styles staan in `css/style.css` (bron: `css/style.sass`), de instellingen in 
 
 ## Responsive
 
-Getest op 320, 375, 768, 1024 en 1440 px breed. De screenshots staan in
-`Test Results/na-fix/`.
+Getest met headless Chrome op 320, 360, 375, 768, 1024 en 1440 px breed
+(en 640x360 landschap). De screenshots staan in `Test Results/na-fix/`.
+
+| Breedte | Productgrid | Horizontale overflow | Content vs. footer |
+| --- | --- | --- | --- |
+| 320 px | 2 kolommen | nee | geen overlap |
+| 360 px | 2 kolommen | nee | geen overlap |
+| 375 px | 2 kolommen | nee | geen overlap |
+| 768 px | 3 kolommen | nee | geen overlap |
+| 1024 px | 5 kolommen | nee | geen overlap |
+| 1440 px | 5 kaarten, volle breedte | nee | geen overlap |
+
+Op geen enkele breedte ontstaat een horizontale scrollbar. De product-dialoog
+past op 375 px en is met muis en toetsenbord te openen.
 
 Wat is aangepast:
 
@@ -27,17 +39,38 @@ Wat is aangepast:
 - Contactformulier: echte `input`-velden, labels, validatie en het past
   binnen het scherm.
 - Home heeft een echte `h1`/`h2`-structuur.
+- Navigatie: op 360 px en smaller kleinere tussenruimte en 11px-labels, zodat
+  "Products" niet meer buiten de knop valt.
 
 ## SEO
 
 - `robots.txt` met de juiste sitemap-URL.
 - `sitemap.xml` met de echte URL en een `lastmod`.
-- Paginatitel: "Robotica | Robots en robotica-kits kopen".
+- Paginatitel: "Robotica | Robots en robotica-kits kopen" (40 tekens).
 - `lang="nl"`, `<meta name="robots">` (typo gefixt), canonieke URL, `<h1>` en `<main>`.
 - Meta description in het Nederlands.
+- Canonical en sitemap wijzen nu allebei naar `https://jochemjolo.github.io/`.
+  De canonical stond op `/Frontend-Examen/`, een oude versie van de site in een
+  ander repository; daardoor zou Google de verkeerde pagina indexeren.
+- De titel staat alleen nog in de HTML; `js/main.js` overschreef hem niet meer.
+- Favicon toegevoegd (voorkomt een 404 en een lagere Best Practices-score).
 
-Resultaten:
+Resultaten (Lighthouse 12.8.2, dezelfde mobiele emulatie als het lab-deel van
+PageSpeed Insights):
 
-- Lighthouse lokaal na de fixes: **Accessibility 100, Best Practices 100, SEO 100**
-- PageSpeed Insights mobiel/desktop: **TODO invullen na deploy**.
-- Google Search Console sitemap/indexering: **TODO invullen na deploy**.
+| | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| Mobiel | 100 | 100 | 93 | 100 |
+| Desktop | 99 | 100 | 93 | 100 |
+
+Mobiel: FCP 0,9 s, LCP 0,9 s, TBT 50 ms, CLS 0, Speed Index 1,0 s.
+Desktop: FCP 0,8 s, LCP 0,8 s, TBT 0 ms, CLS 0.
+
+- PageSpeed Insights: velddata (CrUX) nog invullen met een eigen screenshot.
+- Google Search Console: sitemap ingediend, indexering na deploy controleren.
+
+Advies voor de vindbaarheid: de site heeft nu één indexeerbare URL. De
+producten en het contactformulier zijn JavaScript-views met `href="#"`, dus
+Google ziet alleen de homepage. Geef de onderdelen eigen URL's (of voeg
+productpagina's toe), werk de sitemap bij en vraag daarna indexering aan in
+Search Console.

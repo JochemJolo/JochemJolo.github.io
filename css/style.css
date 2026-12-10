@@ -254,7 +254,6 @@ body #itemDialog::backdrop {
     font-size: 15px;
   }
 }
-
 @media (max-width: 480px) {
   body .middleContainer .Box-List {
     grid-template-columns: repeat(2, 1fr);
@@ -273,6 +272,18 @@ body #itemDialog::backdrop {
   body .middleContainer .Box-List .Box .Text-Middle {
     padding-top: 6px;
     font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  body .topNavBar .navigation .navigationContainer {
+    gap: 2px;
+  }
+  body .topNavBar .navigation .navigationContainer li {
+    padding: 5px 0;
+  }
+  body .topNavBar .navigation .navigationContainer li a {
+    font-size: 11px;
+    white-space: nowrap;
   }
 }
 
