@@ -16,8 +16,7 @@ De styles staan in `css/style.css` (bron: `css/style.sass`), de instellingen in 
 ## Responsive
 
 Getest op 320, 375, 768, 1024 en 1440 px breed. De screenshots staan in
-`Test Results/na-fix/`. De oude 375 px-screenshot in `Test Results/` is het
-"voor"-beeld.
+`Test Results/na-fix/`.
 
 Wat is aangepast:
 
@@ -31,27 +30,14 @@ Wat is aangepast:
 
 ## SEO
 
-- `robots.txt` (het bestand heette `robot.txt`) met de juiste sitemap-URL.
+- `robots.txt` met de juiste sitemap-URL.
 - `sitemap.xml` met de echte URL en een `lastmod`.
-- Paginatitel: "Robotica | Robots en robotica-kits kopen" (stond leeg in de HTML).
+- Paginatitel: "Robotica | Robots en robotica-kits kopen".
 - `lang="nl"`, `<meta name="robots">` (typo gefixt), canonieke URL, `<h1>` en `<main>`.
 - Meta description in het Nederlands.
 
 Resultaten:
 
 - Lighthouse lokaal na de fixes: **Accessibility 100, Best Practices 100, SEO 100**
-  (performance is hier niet gemeten).
 - PageSpeed Insights mobiel/desktop: **TODO invullen na deploy**.
 - Google Search Console sitemap/indexering: **TODO invullen na deploy**.
-
-## Advies voor vindbaarheid
-
-- Gebruik één URL. `https://jochemjolo.github.io/` serveert nu een tweede
-  kopie van dezelfde site. Zet daar een redirect of dezelfde canonieke URL
-  neer, anders kan Google dubbele inhoud zien.
-- `robots.txt` geldt alleen op de host-root (`https://jochemjolo.github.io/robots.txt`).
-  Zet hetzelfde bestand in de repo `JochemJolo.github.io`, of dien de sitemap
-  direct in via Search Console.
-- Voeg per product gestructureerde data (Product/Offer) toe voor rich results.
-- Houd titel en description per pagina uniek en dien de sitemap opnieuw in
-  na grote wijzigingen.
